@@ -1,19 +1,16 @@
-- name: install pip
+- name: install pip and docker dependencies
   apt:
-    name: python3-pip
+    name:
+      - python3-pip
+      - python3-docker
+      - docker-compose
     state: present
     update_cache: yes
-
-- name: pip install docker-py
-  pip:
-    name:
-      - docker
-      - docker-compose
 
 - name: run container
   docker_container:
     name: wartest
-    image: "{{ image }}"
-    ports: 8081:8080
+    image: "{{ image }}"
+    ports: 8087:8080
     state: started
  
